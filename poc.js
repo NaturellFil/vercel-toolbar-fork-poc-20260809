@@ -347,7 +347,7 @@
         if (state.productionSession) return;
         const sameProject =
           session.projectId === internal.bootstrap.projectId;
-        const branchMatched = session.roomKey === BRANCH;
+        const branchMatched = (session.roomKey ?? session.branch) === BRANCH;
         if (
           session.deploymentTarget !== 'production' ||
           !sameProject ||
